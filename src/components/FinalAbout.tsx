@@ -1,146 +1,153 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Download, Link, Mail, MapPin, Phone } from 'lucide-react';
+import { Reveal, easeOut, viewport } from '@/lib/motion';
+
+const groups = [
+  {
+    title: 'Mobile',
+    items: ['React Native', 'TypeScript', 'React Navigation', 'iOS & Android'],
+  },
+  {
+    title: 'Data & realtime',
+    items: ['Redux Toolkit', 'Zustand', 'WebRTC', 'Firebase'],
+  },
+  {
+    title: 'Production',
+    items: ['Offline-first', 'SQLite', 'Crashlytics', 'CI/CD & OTA'],
+  },
+];
 
 const FinalAbout = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const reduce = useReducedMotion();
+
   return (
-    <section id="about" className="py-12 md:py-16 lg:py-20 bg-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
-            About Me
+    <section id="about" className="scroll-mt-16 border-b border-white/10 py-20">
+      <div className="mx-auto max-w-6xl px-5">
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.22em] text-amber">About</p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-cream md:text-5xl">
+            Apps that stay fast after the first release.
           </h2>
-          <div className="w-16 md:w-20 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto"></div>
-        </div>
+        </Reveal>
 
-        <motion.div 
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-          <div className="bg-gradient-to-br from-gray-700 to-gray-800 rounded-xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300">
-            <div className="flex flex-col sm:flex-row items-center mb-6">
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center flex-shrink-0 shadow-xl overflow-hidden border-4 border-blue-500 bg-gradient-to-br from-blue-500 to-indigo-600">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={viewport}
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.16 } },
+          }}
+          className="mt-12 grid gap-10 md:grid-cols-[1.15fr_0.85fr]"
+        >
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 24 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: easeOut } },
+            }}
+            className="space-y-5 text-base leading-relaxed text-muted"
+          >
+            <p>
+              With 6+ years in React Native, I have shipped mobile apps with 100K+ downloads
+              across Australia, Malaysia, Singapore, and Indonesia. The work covers iOS and
+              Android, real-time features, and architectures that a team can keep extending.
+            </p>
+            <p>
+              I lead implementation, set the patterns other developers follow, and spend time
+              on the unglamorous parts: list performance, crash fixes, and production debugging.
+            </p>
+            <p>
+              Mentoring juniors and tightening the release path has been as important as the
+              features themselves.
+            </p>
+          </motion.div>
 
-
+          <motion.aside
+            variants={{
+              hidden: { opacity: 0, y: 24 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: easeOut } },
+            }}
+            className="rounded-3xl border border-white/10 bg-panel p-6"
+          >
+            <div className="flex items-center gap-4">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl">
                 <img
                   src="/profile-photo.png"
-                  alt="profile"
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    target.style.display = 'none';
-
-                    const parent = target.parentElement;
-                    if (parent && !parent.querySelector('.fallback')) {
-                      const fallback = document.createElement('span');
-                      fallback.className = 'fallback text-white text-2xl md:text-3xl font-bold';
-                      fallback.innerText = 'DC';
-                      parent.appendChild(fallback);
-                    }
-                  }}
+                  alt=""
+                  className="h-full w-full object-cover object-[center_22%]"
                 />
-
-
               </div>
-              <div className="ml-0 sm:ml-6 mt-4 sm:mt-0 text-center sm:text-left">
-                <h3 className="text-xl md:text-2xl font-bold text-white">Deepak Chouhan</h3>
-                <p className="text-blue-400">Senior React Native Developer</p>
-                <div className="mt-2 inline-flex items-center bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3 py-1 rounded-full text-xs font-medium">
-                  5+ Years React Native Experience
-                </div>
-                <div className="mt-4">
-                  <a
-                    href="/Deepak_Chouhan_-_Software_Engineer1.pdf"
-                    download="Deepak_Chouhan_-_Software_Engineer1.pdf"
-                    className="inline-flex items-center bg-gradient-to-r from-green-600 to-emerald-600 text-white font-medium px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg text-sm"
-                  >
-                    <span className="mr-2">📄</span>
-                    Download Resume
-                  </a>
-                </div>
+              <div>
+                <p className="font-display text-lg font-semibold text-cream">Deepak Chouhan</p>
+                <p className="text-sm text-amber">Senior React Native Developer</p>
               </div>
             </div>
 
-            <div className="space-y-3 md:space-y-4">
-              <div className="flex items-center text-gray-300">
-                <span className="mr-3 text-blue-400 text-lg">📍</span>
-                <span className="text-sm md:text-base">Indore, Madhya Pradesh, India</span>
-              </div>
-              <div className="flex items-center text-gray-300">
-                <span className="mr-3 text-blue-400 text-lg">📧</span>
-                <a 
-                  href="mailto:deepakchouhan10000@gmail.com"
-                  className="text-sm md:text-base hover:text-blue-400 transition-colors duration-300 hover:underline"
-                >
+            <ul className="mt-6 space-y-3 text-sm">
+              <li className="flex items-center gap-3 text-muted">
+                <MapPin size={16} className="text-amber" />
+                Indore, Madhya Pradesh, India
+              </li>
+              <li>
+                <a href="mailto:deepakchouhan10000@gmail.com" className="flex items-center gap-3 text-muted transition hover:text-cream">
+                  <Mail size={16} className="text-amber" />
                   deepakchouhan10000@gmail.com
                 </a>
-              </div>
-              <div className="flex items-center text-gray-300">
-                <span className="mr-3 text-blue-400 text-lg">📱</span>
-                <a 
-                  href="tel:+917869441524"
-                  className="text-sm md:text-base hover:text-blue-400 transition-colors duration-300 hover:underline"
-                >
+              </li>
+              <li>
+                <a href="tel:+917869441524" className="flex items-center gap-3 text-muted transition hover:text-cream">
+                  <Phone size={16} className="text-amber" />
                   +91 7869441524
                 </a>
-              </div>
-              <div className="flex items-center text-gray-300">
-                <span className="mr-3 text-blue-400 text-lg">💼</span>
-                <a href="https://www.linkedin.com/in/deepak-chouhan-a6965a172/" target="_blank" rel="noopener noreferrer" className="text-sm md:text-base text-blue-400 hover:text-blue-600 transition-all duration-300">LinkedIn</a>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-6 md:space-y-8">
-            <div>
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-4">
-                Seasoned Technology Leader
-              </h3>
-              <div className="space-y-4">
-                <p className="text-gray-300 leading-relaxed text-sm md:text-base">
-                  With 5+ years of specialized React Native development experience, I've successfully delivered
-                  mobile applications with 100K+ downloads across multiple countries. My expertise spans iOS and Android
-                  development, real-time features, and scalable mobile architectures.
-                </p>
-                <p className="text-gray-300 leading-relaxed text-sm md:text-base">
-                  I specialize in leading development teams, establishing best practices, and creating scalable solutions
-                  that drive business growth. My approach combines technical excellence with strategic thinking to deliver
-                  products that exceed user expectations.
-                </p>
-                <p className="text-gray-300 leading-relaxed text-sm md:text-base">
-                  Throughout my career, I've successfully mentored junior developers, optimized system performance,
-                  and implemented cutting-edge technologies that have significantly improved development efficiency and
-                  application reliability.
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-              {[
-                { number: '6+', label: 'Mobile Apps', color: 'text-blue-400' },
-                { number: '100K+', label: 'Downloads', color: 'text-indigo-400' },
-                { number: '5+', label: 'Years Experience', color: 'text-purple-400' },
-                { number: '4+', label: 'Countries', color: 'text-green-400' }
-              ].map((stat, index) => (
-                <div
-                  key={index}
-                  className="bg-gray-700 rounded-lg p-3 md:p-4 text-center hover:bg-gray-600 transition-all duration-300 hover:scale-105"
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/deepak-chouhan-a6965a172/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-muted transition hover:text-cream"
                 >
-                  <div className={`text-xl md:text-2xl lg:text-3xl font-bold ${stat.color} mb-1 md:mb-2`}>
-                    {stat.number}
-                  </div>
-                  <div className="text-gray-300 text-xs md:text-sm">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
+                  <Link size={16} className="text-amber" />
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
+
+            <a
+              href="/Deepak_Chouhan_Resume.pdf"
+              download="Deepak_Chouhan_Resume.pdf"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream transition hover:border-amber hover:text-amber"
+            >
+              <Download size={15} />
+              Download resume
+            </a>
+          </motion.aside>
         </motion.div>
+
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
+          {groups.map((group, index) => (
+            <motion.div
+              key={group.title}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewport}
+              transition={{ duration: 0.8, delay: index * 0.1, ease: easeOut }}
+              whileHover={reduce ? undefined : { y: -4 }}
+              className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors duration-500 hover:border-white/20"
+            >
+              <h3 className="font-display text-lg font-semibold text-cream">{group.title}</h3>
+              <ul className="mt-4 space-y-2">
+                {group.items.map((item) => (
+                  <li key={item} className="text-sm text-muted">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

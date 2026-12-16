@@ -1,162 +1,145 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import { ArrowDown, Download } from 'lucide-react';
+import { easeOut } from '@/lib/motion';
+
+const stats = [
+  { number: '6+', label: 'Years' },
+  { number: '6+', label: 'Mobile apps' },
+  { number: '100K+', label: 'Downloads' },
+  { number: '4+', label: 'Countries' },
+];
 
 const FinalHero = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end start'],
+  });
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 72]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 36]);
 
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden"
-    >
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.3, 0.2] }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-10 left-5 w-72 h-72 bg-blue-600 rounded-full mix-blend-multiply blur-3xl"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.35, 0.2] }}
-          transition={{ duration: 10, repeat: Infinity }}
-          className="absolute top-20 right-5 w-72 h-72 bg-indigo-600 rounded-full mix-blend-multiply blur-3xl"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.25, 1], opacity: [0.15, 0.25, 0.15] }}
-          transition={{ duration: 12, repeat: Infinity }}
-          className="absolute -bottom-10 left-1/2 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply blur-3xl"
-        />
-      </div>
+    <section id="home" ref={ref} className="grain relative overflow-hidden pt-16">
+      <div className="orb pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-amber/20 blur-3xl" />
+      <div className="orb orb-slow pointer-events-none absolute -right-16 top-10 h-80 w-80 rounded-full bg-mint/15 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-4 py-20 relative z-10 text-center">
-        {/* Greeting */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-4"
-        >
-          <span className="text-blue-400 text-lg font-medium tracking-wide">
-            Hello, I'm
-          </span>
-        </motion.div>
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-16 md:grid-cols-[1.2fr_0.8fr] md:pb-20 md:pt-24">
+        <motion.div style={{ y: copyY }}>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.05, ease: easeOut }}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs tracking-wide text-mint"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-mint" />
+            Senior React Native Developer
+          </motion.p>
 
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-5xl md:text-7xl font-bold text-white mb-6"
-        >
-          <span className="block bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
-            Deepak Chouhan
-          </span>
-        </motion.h1>
+          <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-tight text-cream sm:text-6xl md:text-7xl">
+            {['Deepak', 'Chouhan'].map((word, index) => (
+              <motion.span
+                key={word}
+                className={`block ${index === 1 ? 'text-amber' : ''}`}
+                initial={reduce ? false : { opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.12 + index * 0.1, ease: easeOut }}
+              >
+                {word}
+              </motion.span>
+            ))}
+          </h1>
 
-        {/* Role */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="text-xl md:text-2xl text-gray-300 font-medium mb-4"
-        >
-          React Native Developer
-        </motion.p>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.42, ease: easeOut }}
+            className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg"
+          >
+            I build production mobile apps for iOS and Android — fast lists, real-time data,
+            and architectures that stay stable after launch. Recent work includes sports,
+            delivery, and privacy-first social products used across multiple countries.
+          </motion.p>
 
-        {/* Skills Tags */}
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-10"
-        >
-          {[
-            "React Native",
-            "Advanced JavaScript (ES6+)",
-            "Redux Toolkit & State Architecture",
-            "React Navigation (Deep Linking)",
-            "REST API & Async Data Handling",
-            "WebSocket & Real-time Systems",
-            "Performance Optimization & Memoization",
-            "FlatList & Large Data Optimization",
-            "Native Modules Integration",
-            "Firebase (Auth, FCM, Analytics)",
-            "App Architecture & Scalability",
-            "Crash Debugging & Production Fixes",
-            "Code Optimization & Clean Architecture",
-            "Git & CI/CD Basics"
-          ].map((skill, i) => (
-            <span
-              key={i}
-              className="px-4 py-2 bg-blue-600/20 text-blue-400 rounded-full text-sm whitespace-nowrap"
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.55, ease: easeOut }}
+            className="mt-8 flex flex-wrap gap-3"
+          >
+            <a
+              href="#contact"
+              className="rounded-full bg-amber px-5 py-3 text-sm font-semibold text-ink transition duration-500 ease-out hover:-translate-y-0.5 hover:bg-[#f0c57a]"
             >
-              {skill}
-            </span>
-          ))}
+              Hire me
+            </a>
+            <a
+              href="#projects"
+              className="rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-cream transition duration-500 ease-out hover:-translate-y-0.5 hover:border-white/40"
+            >
+              View work
+            </a>
+            <a
+              href="/Deepak_Chouhan_Resume.pdf"
+              download="Deepak_Chouhan_Resume.pdf"
+              className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-sm text-muted transition duration-500 hover:text-cream"
+            >
+              <Download size={16} />
+              Resume
+            </a>
+          </motion.div>
         </motion.div>
 
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="text-lg text-gray-400 max-w-2xl mx-auto mb-10"
-        >
-          I build high-performance mobile apps using React Native with focus on speed,
-          scalability and real-world monetization. Experienced in stock market apps,
-          real-time data handling, and building production-ready scalable systems.
-        </motion.p>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2 }}
-          className="flex gap-4 justify-center"
-        >
-          <a
-            href="#contact"
-            className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3 px-8 rounded-full hover:scale-105 transition"
+        <motion.div style={{ y: photoY }} className="relative mx-auto w-full max-w-sm">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.15, delay: 0.2, ease: easeOut }}
           >
-            Hire Me 🚀
-          </a>
-
-          <a
-            href="#projects"
-            className="border-2 border-blue-500 text-blue-400 font-bold py-3 px-8 rounded-full hover:scale-105 transition"
-          >
-            View Projects
-          </a>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-gray-400"
-        >
-          ↓
+            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-amber/30 to-mint/10 blur-2xl" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+              <img
+                src="/profile-photo.png"
+                alt="Deepak Chouhan"
+                className="block h-auto w-full"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,#071018_0%,#071018_46%,rgba(7,16,24,0.97)_68%,transparent_100%)]" />
+            </div>
+          </motion.div>
         </motion.div>
       </div>
+
+      <div className="border-y border-white/10">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
+          {stats.map((stat, index) => (
+            <motion.div
+              key={stat.label}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 + index * 0.08, ease: easeOut }}
+              className="border-white/10 px-5 py-5 max-md:border-b max-md:odd:border-r max-md:[&:nth-child(n+3)]:border-b-0 md:border-r md:last:border-r-0"
+            >
+              <p className="font-display text-3xl font-semibold text-cream">{stat.number}</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.16em] text-muted">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      <motion.a
+        href="#about"
+        animate={reduce ? undefined : { y: [0, 6, 0] }}
+        transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+        className="mx-auto flex w-fit items-center gap-2 py-6 text-xs uppercase tracking-[0.2em] text-muted transition hover:text-cream"
+      >
+        About
+        <ArrowDown size={14} />
+      </motion.a>
     </section>
   );
 };
 
 export default FinalHero;
-
-
-// const FinalHero = () => {
-//   return (
-//     <section id="home" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
-//               { icon: '🐦', label: 'Twitter' },
-//               { icon: '📷', label: 'Instagram' }
-//             ].map((social, index) => (
-//               <a
-//                 key={index}
-//                 href="#"
-//                 className="group relative transition-transform duration-300 hover:scale-110"

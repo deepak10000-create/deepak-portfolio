@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
+import CustomCursor from "@/components/CustomCursor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,7 +18,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Deepak Chouhan - Senior React Native Developer",
-  description: "Senior React Native developer with 5+ years of experience delivering mobile applications with 100K+ downloads across multiple countries.",
+  description: "Senior React Native developer with 6+ years of experience delivering mobile applications with 100K+ downloads across multiple countries.",
 };
 
 export default function RootLayout({
@@ -30,7 +31,8 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body className={`${inter.variable} ${poppins.variable} min-h-screen bg-gray-900 flex flex-col antialiased`}>
+      <body className={`${inter.variable} ${poppins.variable} min-h-screen bg-ink text-cream flex flex-col antialiased`}>
+        <CustomCursor />
         {children}
       </body>
     </html>

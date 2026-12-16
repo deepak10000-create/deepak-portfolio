@@ -3,22 +3,25 @@
 import FinalNavbar from '@/components/FinalNavbar';
 import FinalHero from '@/components/FinalHero';
 import FinalAbout from '@/components/FinalAbout';
+import FinalExperience from '@/components/FinalExperience';
 import FinalProjects from '@/components/FinalProjects';
 import FinalContact from '@/components/FinalContact';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-900 pt-16 md:pt-20">
+    <div className="min-h-screen bg-ink text-cream">
       <FinalNavbar />
-      <FinalHero />
-      <FinalAbout />
-      <FinalProjects />
-      
-      <FinalContact />
-      
-      <footer className="bg-gray-900 border-t border-gray-800 py-8">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <p className="text-gray-400">© 2024 Deepak Chouhan. All rights reserved.</p>
+      <main>
+        <FinalHero />
+        <FinalAbout />
+        <FinalExperience />
+        <FinalProjects />
+        <FinalContact />
+      </main>
+      <footer className="border-t border-white/10 py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 text-sm text-muted sm:flex-row">
+          <p>© {new Date().getFullYear()} Deepak Chouhan</p>
+          <p>Senior React Native Developer · Indore</p>
         </div>
       </footer>
     </div>
