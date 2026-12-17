@@ -64,6 +64,7 @@ const projects = [
     impact: 'Privacy-first social',
     android: 'https://play.google.com/store/apps/details?id=com.yaass.app',
     logo: '/yaass-logo.png',
+    logoOnDark: true,
   },
   {
     id: 6,
@@ -116,7 +117,11 @@ const FinalProjects = () => {
               className="group flex flex-col rounded-3xl border border-white/10 bg-panel p-5 transition-colors duration-500 hover:border-amber/40 md:p-6"
             >
               <div className="flex items-start justify-between gap-4">
-                <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-white">
+                <div
+                  className={`flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl ${
+                    'logoOnDark' in project && project.logoOnDark ? 'bg-ink ring-1 ring-white/15' : 'bg-white'
+                  }`}
+                >
                   <img src={project.logo} alt="" className="h-full w-full object-contain p-1.5" />
                 </div>
                 {project.featured && (
