@@ -106,7 +106,6 @@ const FinalHero = () => {
                 alt="Deepak Chouhan"
                 className="block h-auto w-full"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,#071018_0%,#071018_46%,rgba(7,16,24,0.97)_68%,transparent_100%)]" />
             </div>
           </motion.div>
         </motion.div>
