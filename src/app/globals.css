@@ -37,6 +37,24 @@ html {
   animation-direction: reverse;
 }
 
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 80px 80px;
+  }
+}
+
+.atmosphere-grid {
+  background-image:
+    linear-gradient(rgba(244, 241, 234, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 234, 0.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
+  animation: grid-drift 48s linear infinite;
+}
+
 html.has-custom-cursor,
 html.has-custom-cursor * {
   cursor: none;
@@ -86,7 +104,8 @@ html.has-custom-cursor.cursor-over-field .cursor-dot {
     scroll-behavior: auto;
   }
 
-  .orb {
+  .orb,
+  .atmosphere-grid {
     animation: none;
   }
 }
