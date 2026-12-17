@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -120,14 +120,16 @@ const FinalNavbar = () => {
         </nav>
 
         <a
+          id="nav-contact"
           href="#contact"
           onClick={(event) => {
             event.preventDefault();
             goTo('#contact');
           }}
-          className="hidden rounded-full bg-amber px-4 py-2 text-sm font-semibold text-ink transition duration-500 ease-out hover:-translate-y-0.5 hover:bg-[#f0c57a] md:inline-flex"
+          className="group hidden h-10 items-center gap-2 rounded-full bg-amber px-4 text-sm font-semibold text-ink shadow-[0_8px_24px_rgba(231,177,90,0.28)] transition duration-500 ease-out hover:bg-[#f0c57a] hover:shadow-[0_10px_28px_rgba(231,177,90,0.4)] md:inline-flex"
         >
           Get in touch
+          <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-0.5" />
         </a>
 
         <button
@@ -165,9 +167,10 @@ const FinalNavbar = () => {
                   event.preventDefault();
                   goTo('#contact');
                 }}
-                className="mt-2 rounded-full bg-amber px-4 py-3 text-center text-sm font-semibold text-ink"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-amber px-4 py-3 text-sm font-semibold text-ink"
               >
                 Get in touch
+                <ArrowRight size={15} />
               </a>
             </div>
           </nav>,
