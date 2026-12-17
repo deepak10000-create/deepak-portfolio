@@ -16,9 +16,26 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const title = "Deepak Chouhan — Senior React Native Developer";
+const description =
+  "Senior React Native developer with 6+ years building production iOS and Android apps, including products with 100K+ downloads across multiple countries.";
+
 export const metadata: Metadata = {
-  title: "Deepak Chouhan - Senior React Native Developer",
-  description: "Senior React Native developer with 6+ years of experience delivering mobile applications with 100K+ downloads across multiple countries.",
+  metadataBase: new URL("https://portfolio-three-beta-79.vercel.app"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "https://portfolio-three-beta-79.vercel.app",
+    siteName: "Deepak Chouhan",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({
